@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script>if(Date.now()>=Date.parse("2027-01-04T00:00:00-03:00"))document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="<p style='font:1.4rem sans-serif;text-align:center;margin-top:40vh'>Esta invitación ya venció. ¡Gracias!</p>"})</script>
+<title>Invitación casa nueva</title>
+<meta name="claude:search" content="Invitación relajada a una casa nueva que cuenta con humor la mudanza. Tiene parallax en las fotos, flechas punteadas, una línea de tiempo lateral con un camión, modo claro y noche, y confirmación de asistencia.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: álbum de fotos pegadas con cinta; la línea de tiempo es la barra de la izquierda */
+:root{
+  --bg:#e9e5df; --surface:#f8f5f0; --ink:#3b3531; --muted:#6d655e;
+  --accent:#8c5f4c; --teal:#74665a; --sun:#d6bca8; --concrete:#f7f3ed; --rule:#c9c0b6; --wall:#d8ccbf; --truck:#8d7666;
+  --road:#6b655f; --glass:#b9b4ac;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --hand:'Caveat','Segoe Print','Comic Sans MS',cursive;
+  --body:'Nunito','Segoe UI',sans-serif;
+  --rail:92px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#232325; --surface:#2e2d2c; --ink:#ede7df; --muted:#aea69d;
+    --accent:#d2a893; --teal:#c3b3a2; --sun:#8f776a; --concrete:#bbb4ab; --rule:#57524f; --wall:#4b4642; --truck:#a48e7c;
+    --road:#171617; --glass:#dcc7a0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#232325; --surface:#2e2d2c; --ink:#ede7df; --muted:#aea69d;
+  --accent:#d2a893; --teal:#c3b3a2; --sun:#8f776a; --concrete:#bbb4ab; --rule:#57524f; --wall:#4b4642; --truck:#a48e7c;
+  --road:#171617; --glass:#dcc7a0; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.08rem/1.6 var(--body);overflow-x:clip;transition:background .4s,color .4s}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;text-wrap:balance}
+button{font:400 .95rem var(--body);cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.page{padding-left:var(--rail)}
+.over{font:700 1.6rem/1.2 var(--hand);color:var(--accent)}
+#theme{position:fixed;top:14px;right:14px;z-index:30;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:8px 16px}
+.night-only{opacity:0;transition:opacity .4s}.dark .night-only{opacity:1}
+
+/* Portada */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:70px 20px}
+.frame{position:relative;z-index:2;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:7px;padding:clamp(34px,6vw,70px) clamp(22px,7vw,90px);background:var(--surface);max-width:760px}
+.hero h1{font-size:clamp(3.2rem,10vw,6.6rem);margin:18px 0 10px}
+.hero h1 i{color:var(--accent)}
+.hero .lead{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--muted)}
+.hero .when{margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+
+/* Escenas fijas */
+.scene{height:260vh;position:relative}
+#load{height:175vh}
+.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;overflow:hidden;padding:0 12px;text-align:center}
+.pin h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.pin .say{min-height:3.4em;max-width:40ch;color:var(--muted)}
+.pin>svg{width:min(940px,100%);max-height:60vh}
+
+/* Historia */
+.month{position:relative;max-width:1040px;margin:0 auto;padding:12vh 24px 0}
+.month>header{text-align:center;margin-bottom:8vh}
+.month>header h2{font-size:clamp(2.4rem,5.5vw,4rem)}
+.ghost-num{position:absolute;top:4vh;left:2%;font:500 clamp(10rem,30vw,22rem)/1 var(--display);color:var(--ink);opacity:.06;pointer-events:none;user-select:none}
+.row{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:130px;align-items:center;margin-bottom:20vh}
+.row.flip .words{order:2;align-self:start}
+.words{align-self:end}
+.words h3{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:10px}
+.words p{color:var(--muted);max-width:36ch}
+.drift{position:relative;z-index:1;will-change:transform}
+.photo{display:block;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--rule);padding:12px;box-shadow:0 18px 40px #0002;transition:transform .35s,box-shadow .35s,filter .35s;text-align:center}
+.photo .win{display:block;overflow:hidden;aspect-ratio:4/3}
+.photo img{display:block;width:100%;height:110%;margin-top:-4%;object-fit:cover;will-change:transform}
+.photo em{display:block;padding:12px 4px 2px;font:italic 500 1.15rem var(--display)}
+.photo:hover,.photo:focus-visible{transform:scale(1.045);box-shadow:0 28px 60px #0004}
+.month:has(.photo:hover) .photo:not(:hover){filter:brightness(.82) saturate(.55)}
+.arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;fill:none;stroke:var(--accent);stroke-width:1.6}
+.arrow .dash{stroke-dasharray:7 8}
+
+/* Línea de tiempo lateral */
+.rail{position:fixed;z-index:20;top:0;bottom:0;left:0;width:var(--rail);background:var(--surface);border-right:2px solid var(--rule);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px}
+.rail>svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.5}
+.lane{position:relative;flex:1;width:100%;cursor:pointer;touch-action:none}
+.lane::before{content:"";position:absolute;top:0;bottom:0;left:50%;margin-left:-1px;border-left:2px dashed var(--rule)}
+.tick{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;background:var(--surface);font:700 1.05rem/1.1 var(--hand);color:var(--ink)}
+.rig{position:absolute;left:50%;top:0;width:36px;margin-left:-18px;z-index:2;pointer-events:none}
+.rig svg{display:block;width:100%;overflow:visible}
+.beam{opacity:0}.dark .beam{opacity:.6}
+.rev{opacity:0}.reversing .rev{opacity:1;animation:blink .5s steps(2) infinite}
+.tail{fill:#7c2b27}.dark .tail{fill:#ff4a40;filter:drop-shadow(0 0 4px #ff4a40)}
+@keyframes blink{50%{opacity:.35}}
+
+/* Invitación */
+.invite{max-width:720px;margin:0 auto;padding:12vh 24px 90px;text-align:center}
+.card{background:var(--surface);border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:7px;padding:52px clamp(20px,6vw,56px)}
+.invite h2{font-size:clamp(2.4rem,6vw,3.8rem);margin:12px 0 14px}
+dl{margin:30px 0;border-block:1px solid var(--rule)}
+dl div{padding:14px 0}dl div+div{border-top:1px solid var(--rule)}
+dt{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+dd{font:600 1.55rem var(--display)}
+.ways{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:22px}
+.ways a,.btn{border:1px solid var(--ink);padding:11px 22px;color:var(--ink);background:transparent;text-decoration:none;letter-spacing:.04em}
+.ways a.main{background:var(--ink);color:var(--bg)}
+.note{border-left:2px solid var(--accent);text-align:left;padding:4px 16px;margin-bottom:30px}
+#rsvp{border-top:1px solid var(--rule);padding-top:28px;text-align:left;margin-bottom:24px}
+#rsvp h3{font-size:2rem;text-align:center;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.95rem;text-align:center;margin-bottom:16px}
+.person{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:flex-end}
+#rsvp label{display:flex;flex-direction:column;gap:4px;flex:2 1 200px;font-size:.9rem;font-weight:400}
+#rsvp label.dni{flex:1 1 130px}
+#rsvp label.plate{margin:18px 0}
+#rsvp input{font:300 1rem var(--body);padding:11px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+#send{cursor:pointer}#send:not([href]){opacity:.55}
+.words,.row.flip .words{align-self:center}
+.words h3,.words p{width:fit-content;max-width:min(100%,32ch)}
+.photo.tall{max-width:370px;margin-inline:auto}
+/* Cartón corrugado y cinta de embalar (las texturas se dibujan al cargar) */
+:root{--bg:#cfb28b;--muted:#43382d;--accent:#6e3f26;--rule:#a98f6c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#322a22;--muted:#c3b6a5;--accent:#d8ad94;--rule:#5d5248}}
+:root[data-theme="dark"]{--bg:#322a22;--muted:#c3b6a5;--accent:#d8ad94;--rule:#5d5248}
+body{background-color:var(--bg);background-image:var(--carton-claro);background-size:600px 600px}
+body.dark{background-image:var(--carton-noche)}
+.page{position:relative;isolation:isolate}
+.tapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.tapes i{position:absolute;height:74px;background:center/100% 100% no-repeat;filter:drop-shadow(0 1px 2px #0006)}
+.dark .tapes i{filter:brightness(.55) drop-shadow(0 1px 2px #0008)}
+.month .photo::before{height:38px;background:var(--cinta) center/100% 100% no-repeat;opacity:1;filter:drop-shadow(0 1px 2px #0005)}
+.row .words,.bubble{background:var(--surface);border-radius:30px;box-shadow:0 10px 26px #0003;padding:22px 28px}
+.row .words{width:fit-content;max-width:100%;justify-self:center}
+.bubble{max-width:min(520px,100%);padding:14px 28px 18px}
+.bubble .say{min-height:0;margin-inline:auto}
+@media (max-width:760px){.row .words{padding:18px 20px;justify-self:stretch;width:auto}}
+@media (max-width:760px){.tapes i{height:50px;zoom:.7}}
+.sign{font:italic 500 2.2rem var(--display);color:var(--accent);margin-top:16px}
+
+dialog{margin:auto;border:0;background:transparent;max-width:min(1100px,94vw);color:#f3f0e8;text-align:center;overflow:visible}
+dialog::backdrop{background:#101115f0}
+dialog img{display:block;max-width:100%;max-height:76vh;margin:auto;border:1px solid #c5a86a;animation:zoom .3s ease-out}
+@keyframes zoom{from{transform:scale(.7);opacity:.3}}
+dialog p{margin:14px 0;font:italic 500 1.3rem var(--display)}
+dialog button{background:transparent;color:inherit;border:1px solid #8b877c;padding:8px 18px;margin:0 4px}
+
+.frame{border:0;outline:0;border-radius:28px;box-shadow:10px 10px 0 var(--sun)}
+.hero h1{font-size:clamp(3rem,9vw,6rem);line-height:.98}
+.hero h1 i{font-style:normal;color:var(--accent)}
+.hero .lead{font:700 clamp(1.6rem,3.4vw,2.2rem)/1.2 var(--hand);color:var(--teal)}
+.hero .when{border-top:3px dashed var(--rule)}
+.photo{border:0;border-radius:4px;padding:14px 14px 8px;rotate:-2.5deg;transition:transform .35s,rotate .35s,box-shadow .35s,filter .35s;position:relative}
+.row.flip .photo{rotate:2.5deg}
+.photo::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:var(--sun);opacity:.75;rotate:-3deg;z-index:1}
+.photo:hover,.photo:focus-visible,.row.flip .photo:hover{rotate:0deg}
+.photo em{font:700 1.5rem/1.15 var(--hand)}
+.arrow{stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.card{border:0;outline:0;border-radius:28px;box-shadow:10px 10px 0 var(--teal)}
+.ways a,.btn{border:2px solid var(--ink);border-radius:99px;font-weight:700;letter-spacing:0}
+.ways a.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.note{border:0;background:var(--bg);border-radius:14px;text-align:center;padding:14px 18px}
+#rsvp input{border-radius:12px;border-width:2px}
+dd{font:800 1.4rem var(--display)}
+dt{font:700 1.3rem var(--hand);letter-spacing:0;text-transform:none;color:var(--teal)}
+.sign{font:700 3.2rem var(--hand)}
+.over{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+dt{font-size:1.75rem}
+.pin .say{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.45}
+.hero h1,.invite h2{font-family:Verdana,Geneva,'DejaVu Sans',sans-serif;font-weight:700;letter-spacing:-.02em}
+.hero h1{font-size:clamp(2.05rem,7vw,4.6rem);line-height:1.1}
+.invite h2{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.2}
+.month{padding-top:8vh}
+dialog img{border:10px solid #fbf9f4}
+dialog p{font:700 1.8rem var(--hand)}
+dialog button{border-radius:99px}
+.hero{min-height:0;padding:64px 20px 24px}
+.month{padding-top:0}
+.row{margin-bottom:0;padding:9vh 0;gap:100px}
+#load .pin,#unload .pin{justify-content:center}
+@media (max-width:760px){
+  .hero{padding-inline:10px}.hero .frame{padding-inline:12px}
+  .row{gap:80px;margin-bottom:0;padding:7vh 0}
+  :root{--rail:52px}
+  .rail>svg{width:24px;height:24px}
+  .rig{width:28px;margin-left:-14px}
+  .tick{font-size:.66rem}
+  .row{grid-template-columns:1fr;gap:96px;margin-bottom:16vh}
+  .row.flip .words,.words{order:0;align-self:auto}
+  .month,.invite{padding-inline:16px}
+  .invite .card{padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="theme" type="button">Modo noche</button>
+
+<nav class="rail" aria-label="Línea de tiempo de la mudanza">
+  <svg viewBox="0 0 32 32" role="img" aria-label="Edificio"><path d="M7 30V3h18v27M3 30h26M11 8h3M18 8h3M11 14h3M18 14h3M11 20h3M18 20h3M14 30v-5h4v5"/></svg>
+  <div class="lane" id="lane">
+    <div class="rig" id="rig">
+      <svg viewBox="0 0 80 170" role="img" aria-label="El camión de la mudanza">
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></linearGradient>
+        <radialGradient id="wg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <path class="beam" fill="url(#bm)" d="M14 164L-20 290H34L28 164zM52 164L46 290h54L66 164z"/>
+        <g fill="#111"><rect x="1" y="24" width="10" height="30" rx="4"/><rect x="69" y="24" width="10" height="30" rx="4"/><rect x="1" y="120" width="10" height="30" rx="4"/><rect x="69" y="120" width="10" height="30" rx="4"/></g>
+        <rect x="7" y="4" width="66" height="162" rx="14" fill="var(--truck)"/>
+        <rect x="14" y="12" width="52" height="74" rx="3" fill="#0006"/>
+        <rect x="18" y="18" width="22" height="30" fill="#a89270"/><rect x="44" y="18" width="18" height="44" fill="#d9d6cd"/><rect x="18" y="52" width="24" height="30" fill="#6d7d78"/>
+        <path d="M14 96h52l-4 14H18z" fill="#d9d3ca"/><path d="M18 132h44l4 10H14z" fill="#d9d3ca"/>
+        <rect x="12" y="159" width="16" height="6" fill="#fff0b8"/><rect x="52" y="159" width="16" height="6" fill="#fff0b8"/>
+        <rect class="tail" x="11" y="4" width="14" height="7"/><rect class="tail" x="55" y="4" width="14" height="7"/>
+        <g class="rev"><circle cx="30" cy="3" r="17" fill="url(#wg)"/><circle cx="50" cy="3" r="17" fill="url(#wg)"/></g>
+      </svg>
+    </div>
+  </div>
+  <svg viewBox="0 0 32 32" role="img" aria-label="Casa"><path d="M2 15L16 4l14 11M6 13v17h20V13M13 30v-9h6v9"/></svg>
+</nav>
+
+<div class="page">
+<header class="hero">
+  <div class="frame" data-speed=".12">
+    <p class="over">Después de varios meses e incertidumbre</p>
+    <h1>Ya estamos en casa</h1>
+    <p class="when over">Les mostramos brevemente cómo fueron estos casi 4 meses</p>
+  </div>
+</header>
+
+<section class="month">
+  <div class="row">
+    <div class="words"><h3>A embalar</h3><p>Burbujas, cinta y cajas. Todavía sonreíamos.</p></div>
+    <div class="drift" data-par=".22"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/embalando.jpg" alt="" style="object-position:50% 35%"></span><em>El equipo de embalaje.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row flip">
+    <div class="words"><h3>Chau, departamento</h3><p>Cerramos la puerta muy emocionados. Todavía no sabíamos lo que venía.</p></div>
+    <div class="drift" data-par="-.18"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/vacio.jpg" alt="" style="object-position:50% 70%"></span><em>Las últimas caras de gente descansada.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row">
+    <div class="words"><h3>Guardar todo como se pueda</h3><p>Mientras esperábamos la casa, nuestras cosas vivieron apiladas, embolsadas y en distintos puntos de la ciudad.</p></div>
+    <div class="drift" data-par=".3"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/guardado.jpg" alt="" style="object-position:50% 55%"></span><em>Tetris nivel experto.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row flip">
+    <div class="words"><h3>¡Firmamos!</h3><p>Pusimos la firma con cara de adultos responsables. Duró lo que tarda en secarse la tinta.</p></div>
+    <div class="drift" data-par="-.2"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/firma.jpg" alt="" style="object-position:50% 25%"></span><em>Ya no hay vuelta atrás.</em></button></div>
+  </div>
+</section>
+<section class="scene" id="load">
+  <div class="pin">
+    <div class="bubble">
+    <p class="over">Ahora sí</p>
+    <h2>¡A cargar!</h2>
+    <p class="say" id="loadSay">Pedimos una Trafic. Llegó una pickup.</p>
+    </div>
+    <svg id="loadSvg" viewBox="0 0 1000 540" role="img" aria-label="El camión se carga en la puerta del edificio"></svg>
+  </div>
+</section>
+
+<section class="month">
+  <div class="row">
+    <div class="words"><h3>Primero cargamos lo importante</h3><p>Prioridades claras. Las cajas podían esperar.</p></div>
+    <div class="drift" data-par=".22"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/zorra.jpg" alt="" style="object-position:50% 68%"></span><em>Transporte de carga delicada.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row flip">
+    <div class="words"><h3>La camioneta, hasta el techo</h3><p>Si algo no entraba, se empujaba. Si seguía sin entrar, se seguía empujando.</p></div>
+    <div class="drift" data-par="-.24"><button class="photo" type="button"><span class="win" style="aspect-ratio:3/2"><img src="fotos/camioneta.jpg" alt="" style="object-position:40% 50%"></span><em>Carga “segura”.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row">
+    <div class="words"><h3>El auto también colaboró</h3><p>En el asiento de atrás entra una vida entera, menos el que tiene que ir atrás.</p></div>
+    <div class="drift" data-par=".26"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/auto.jpg" alt="" style="object-position:50% 45%"></span><em>Visibilidad trasera: nula.</em></button></div>
+  </div>
+</section>
+<section class="month">
+  <div class="row flip">
+    <div class="words"><h3>Y seguimos cargando</h3><p>Cada vez que dijimos “es lo último”, apareció otra cosa.</p></div>
+    <div class="drift" data-par="-.2"><button class="photo tall" type="button"><span class="win" style="aspect-ratio:3/4"><img src="fotos/carga.jpg" alt="" style="object-position:50% 60%"></span><em>“Lo último”, por quinta vez.</em></button></div>
+  </div>
+</section>
+<section class="scene" id="unload">
+  <div class="pin">
+    <div class="bubble">
+    <p class="over">Último viaje</p>
+    <h2>Llegamos</h2>
+    <p class="say" id="unloadSay">Cada cosa a su lugar. O a cualquier lugar, pero adentro.</p>
+    </div>
+    <svg id="unloadSvg" viewBox="0 0 1000 540" role="img" aria-label="El camión descarga las cosas en la casa nueva"></svg>
+  </div>
+</section>
+
+<section class="month">
+  <div class="row">
+    <div class="words"><h3>Por fin, en casa</h3><p>Despeinados, cansados y felices. Las cajas pueden esperar.</p></div>
+    <div class="drift" data-par="-.2"><button class="photo" type="button"><span class="win" style="aspect-ratio:3/2"><img src="fotos/casa.jpg" alt="" style="object-position:56% 60%"></span><em>Sobrevivimos a la mudanza.</em></button></div>
+  </div>
+</section>
+<section class="invite">
+  <div class="card">
+    <h2>Ahora toca disfrutarla con ustedes</h2>
+    <p>Las cajas están casi desarmadas. El “casi” es negociable; tu visita no.</p>
+    <dl>
+      <div><dt>Fecha</dt><dd>Sábado 2 de enero de 2027</dd></div>
+      <div><dt>Hora</dt><dd>13Hs, a pasar el día</dd></div>
+      <div><dt>Lugar</dt><dd>Barrio La Arboleda</dd></div>
+    </dl>
+    <p class="ways">
+      <a class="main" href="https://maps.app.goo.gl/Kjxy7N1LVrKxo1nv5" target="_blank" rel="noopener">Cómo llegar a casa</a>
+      <a href="https://maps.app.goo.gl/N18MDg8aY9oecRuR6" target="_blank" rel="noopener">Ubicación del barrio</a>
+    </p>
+    <p class="note">Para estacionar: si no hay lugar en la vereda, dejá el auto sobre la calle, sin obstaculizar el tráfico.</p>
+    <form id="rsvp" novalidate>
+      <h3>Confirmá tu asistencia</h3>
+      <p class="hint">Necesitamos nombre y DNI de cada persona para autorizarlos en la guardia.</p>
+      <div id="people"></div>
+      <button type="button" id="add" class="btn">Agregar otra persona</button>
+      <label class="plate">Patente del auto (si venís en auto)<input id="plate" autocomplete="off" maxlength="10"></label>
+      <p class="ways">
+        <a class="main" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" id="copy" class="btn">Copiar mensaje</button>
+      </p>
+      <p class="hint" id="status" role="status">Al enviar, se abre directo nuestro chat de WhatsApp. Tus datos no quedan guardados en esta página.</p>
+    </form>
+    <p class="sign" style="margin-bottom:0;font-size:2rem">¡Los esperamos!</p>
+    <p class="sign" style="margin-top:0;font-size:1.6rem">Barbie &amp; Fede</p>
+  </div>
+</section>
+</div>
+
+<dialog id="box" aria-label="Foto ampliada">
+  <img id="big" alt=""><p id="cap"></p>
+  <button type="button" id="prev">Anterior</button><button type="button" id="close">Cerrar</button><button type="button" id="next">Siguiente</button>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t * t * (3 - 2 * t);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const shots = $$('.photo');
+shots.forEach(b => b.querySelector('img').alt = b.querySelector('em').textContent);
+
+/* Zoom */
+let current = 0;
+function show(i) {
+  current = (i + shots.length) % shots.length;
+  const img = shots[current].querySelector('img');
+  $('big').src = img.src; $('big').alt = img.alt;
+  $('cap').textContent = img.alt;
+}
+shots.forEach((b, i) => b.addEventListener('click', () => { show(i); $('box').showModal(); }));
+$('close').onclick = () => $('box').close();
+$('prev').onclick = () => show(current - 1);
+$('next').onclick = () => show(current + 1);
+$('box').addEventListener('click', e => { if (e.target === $('box')) $('box').close(); });
+$('box').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+
+/* Confirmación: arma el mensaje en el momento, no guarda nada */
+function addPerson() {
+  const n = $('people').children.length + 1;
+  const row = document.createElement('div');
+  row.className = 'person';
+  row.innerHTML = `<label>Nombre y apellido<input id="name${n}" class="pname" autocomplete="off"></label><label class="dni">DNI<input id="dni${n}" class="pdni" inputmode="numeric" autocomplete="off" maxlength="10"></label>`;
+  $('people').append(row);
+}
+function message() {
+  const people = [...$('people').children].map(r => ({
+    name: r.querySelector('.pname').value.trim(),
+    dni: r.querySelector('.pdni').value.replace(/[.\s]/g, '')
+  })).filter(p => p.name || p.dni);
+  if (!people.length || people.some(p => !p.name || !/^\d{7,8}$/.test(p.dni))) return '';
+  const plate = $('plate').value.trim().toUpperCase();
+  return `¡Hola! Confirmamos para el sábado 2 de enero.\n` +
+    people.map(p => `• ${p.name} – DNI ${p.dni}`).join('\n') +
+    (plate ? `\nPatente: ${plate}` : '');
+}
+const HELP = $('status').textContent;
+const MISSING = 'Completá nombre y DNI (7 u 8 números) de cada persona.';
+function refresh() {
+  const text = message();
+  if (text) { $('send').href = 'https://wa.me/5491168119661?text=' + encodeURIComponent(text); $('status').textContent = HELP; }
+  else $('send').removeAttribute('href');
+}
+addPerson();
+$('add').onclick = () => { addPerson(); refresh(); $('people').lastChild.querySelector('input').focus(); };
+$('rsvp').addEventListener('input', refresh);
+$('rsvp').addEventListener('submit', e => e.preventDefault());
+$('send').tabIndex = 0;
+$('send').onclick = () => { if (!message()) $('status').textContent = MISSING; };
+$('copy').onclick = async () => {
+  const text = message();
+  if (!text) { $('status').textContent = MISSING; return; }
+  try { await navigator.clipboard.writeText(text); $('status').textContent = 'Mensaje copiado. Mandalo por WhatsApp al 11 6811-9661.'; }
+  catch { $('status').textContent = 'No se pudo copiar. Usá el botón de WhatsApp.'; }
+};
+
+/* Modo claro / noche */
+const root = document.documentElement;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+function paintTheme() {
+  document.body.classList.toggle('dark', isDark());
+  $('theme').textContent = isDark() ? 'Modo claro' : 'Modo noche';
+}
+$('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; };
+new MutationObserver(paintTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+mq.addEventListener('change', paintTheme);
+paintTheme();
+
+/* Muebles: dibujados con la base centrada en 0,0 */
+const ITEMS = [
+  '<rect x="-22" y="-112" width="44" height="112" fill="#dedbd2" stroke="#77756e" stroke-width="2"/><path d="M-22 -70h44M12 -100v18M12 -58v26" stroke="#77756e" stroke-width="3"/>',
+  '<rect x="-16" y="-128" width="32" height="128" rx="8" fill="#c9bcb0"/><path d="M-8 -118v108M8 -118v108" stroke="#eee" stroke-width="1.5" stroke-dasharray="5 7"/>',
+  '<rect x="-55" y="-58" width="110" height="34" rx="10" fill="#7d6b5e"/><rect x="-60" y="-38" width="120" height="30" rx="8" fill="#948072"/><path d="M-48 -8v8M48 -8v8" stroke="#2c2c2c" stroke-width="6"/>',
+  '<rect x="-36" y="-52" width="72" height="46" fill="#191b20" stroke="#8d8b84" stroke-width="2"/><path d="M-14 -2h28M0 -6v4" stroke="#8d8b84" stroke-width="3"/>',
+  '<rect x="-27" y="-46" width="54" height="46" fill="#a89270"/><rect x="-6" y="-46" width="12" height="46" fill="#cbb997"/>',
+  '<path d="M0 -4V-96" stroke="#55565a" stroke-width="4"/><path d="M-20 -92h40l-9 -28h-22z" fill="#c5a86a"/><rect x="-14" y="-6" width="28" height="6" fill="#55565a"/>',
+  '<path d="M-14 -26h28l-5 26h-18z" fill="#8a6654"/><g fill="#7f8069"><ellipse cx="0" cy="-52" rx="11" ry="28"/><ellipse cx="-15" cy="-40" rx="9" ry="20" transform="rotate(-35 -15 -40)"/><ellipse cx="15" cy="-40" rx="9" ry="20" transform="rotate(35 15 -40)"/></g>',
+  '<rect x="-21" y="-34" width="42" height="34" fill="#b7a27e"/><rect x="-5" y="-34" width="10" height="34" fill="#d8c9a8"/>'
+];
+const SLOTS = [[172,-62],[140,-62],[70,-62],[72,-112],[30,-62],[14,-66],[182,-100],[112,-110]];
+
+/* Camión de costado mirando a la derecha; y=0 es el piso */
+function pickup(id) {
+  const wheel = x => `<g transform="translate(${x} -40)"><circle r="42" fill="#141519"/><circle r="19" fill="#b9b7b0"/><circle r="6" fill="#55565a"/></g>`;
+  return `<g id="${id}">
+    <path class="night-only" fill="#ffe9a3" opacity=".16" d="M436 -94L610 -76L640 0H520L436 -82z"/>
+    <rect x="4" y="-112" width="200" height="62" fill="#0005"/>
+    <g class="cargo">${ITEMS.map(s => `<g>${s}</g>`).join('')}</g>
+    <path d="M0 -112h10v44h186v-44h8v-84q0-10 10-10h82q10 0 16 8l42 68 56 12q14 4 14 18v60q0 8-8 8H8q-8 0-8-8z" fill="var(--truck)"/>
+    <rect x="0" y="-112" width="204" height="72" rx="3" fill="var(--truck)"/>
+    <path d="M0 -76H436" stroke="#c5a86a" stroke-width="2"/>
+    <path d="M220 -188h88l38 62H220z" fill="#d9d3ca"/><path d="M268 -188v62" stroke="#0005" stroke-width="4"/>
+    <rect x="426" y="-100" width="12" height="18" fill="#fff0b8"/>
+    <rect class="tail" x="0" y="-104" width="10" height="22"/>
+    <g class="rev"><circle cx="2" cy="-64" r="26" fill="url(#wg)"/><rect x="0" y="-72" width="10" height="14" fill="#fff"/></g>
+    ${wheel(78)}${wheel(352)}
+  </g>`;
+}
+
+const ground = '<path d="M0 470H1000" stroke="var(--ink)" stroke-width="2"/><path d="M0 494H1000" stroke="var(--rule)" stroke-width="2" stroke-dasharray="14 14"/>';
+const stars = '<g class="night-only" fill="#e8e4da">' + Array.from({length: 26}, (_, i) => `<circle cx="${(i * 137) % 1000}" cy="${(i * 71) % 190}" r="${i % 3 ? 1 : 2}"/>`).join('') + '</g>';
+const lamp = x => `<path d="M${x} 470V190h34" stroke="var(--muted)" stroke-width="4" fill="none"/><circle cx="${x + 38}" cy="194" r="8" fill="var(--muted)"/><path class="night-only" d="M${x + 38} 196L${x - 24} 470h124z" fill="#ffe2a0" opacity=".13"/><circle class="night-only" cx="${x + 38}" cy="196" r="7" fill="#ffe9a3"/>`;
+
+let building = '<rect x="30" y="80" width="230" height="390" fill="var(--wall)" stroke="var(--ink)" stroke-width="2"/><path d="M20 80H270" stroke="var(--ink)" stroke-width="6"/>';
+for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++)
+  building += `<rect x="${55 + c * 68}" y="${108 + r * 68}" width="42" height="44" fill="var(--glass)" stroke="var(--ink)" stroke-width="1.5"/>`;
+building += '<rect x="112" y="380" width="66" height="90" fill="#0006"/>';
+$('loadSvg').innerHTML = stars + building + lamp(900) + ground + pickup('truckA');
+
+const win = (x, y, w, h) => `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" fill="#453e39"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#a39d95"/><rect class="lit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd98e" opacity="0"/><path d="M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}" stroke="#453e39" stroke-width="3"/><rect x="${x - 9}" y="${y + h + 5}" width="${w + 18}" height="6" fill="#c9c4b8"/>`;
+const house =
+  '<rect x="900" y="150" width="30" height="90" fill="#8a7163"/><rect x="895" y="142" width="40" height="10" fill="#453e39"/>' +
+  '<path d="M668 270L825 150 982 270V470H668z" fill="var(--concrete)"/>' +
+  '<path d="M646 278L825 140 1004 278 992 292 825 164 658 292z" fill="#544b45"/>' +
+  '<rect x="668" y="440" width="314" height="30" fill="#a89181"/>' +
+  win(803, 222, 44, 44) + win(694, 335, 62, 74) + win(895, 335, 62, 74) +
+  '<path d="M764 350h88l10 14H754z" fill="#544b45"/><rect x="780" y="364" width="56" height="106" fill="#8a5f42"/><path d="M793 378h30v34h-30zM793 424h30v30h-30z" fill="none" stroke="#6b4730" stroke-width="3"/><circle cx="826" cy="420" r="4" fill="#d9b36a"/>' +
+  '<g fill="#85866f"><ellipse cx="672" cy="456" rx="20" ry="16"/><ellipse cx="700" cy="462" rx="14" ry="11"/><ellipse cx="950" cy="462" rx="14" ry="11"/><ellipse cx="978" cy="456" rx="20" ry="16"/></g>';
+$('unloadSvg').innerHTML = stars + house + lamp(30) + ground + pickup('truckB');
+
+/* Carga y descarga */
+const cargoA = [...$('truckA').querySelector('.cargo').children];
+const cargoB = [...$('truckB').querySelector('.cargo').children];
+const progress = el => clamp(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight));
+const say = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+const fly = (from, to, t) => {
+  const k = ease(t);
+  return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k - Math.sin(Math.PI * k) * 150];
+};
+function drawLoad() {
+  const p = progress($('load'));
+  const tx = 330 + 800 * ease(span(p, .88, 1));
+  $('truckA').setAttribute('transform', `translate(${tx} 468)`);
+  cargoA.forEach((g, i) => {
+    const t = span(p, .1 + i * .085, .22 + i * .085);
+    const [x, y] = fly([-185, -4], SLOTS[i], t);
+    g.setAttribute('transform', `translate(${x} ${y})`);
+    g.style.display = t > 0 ? '' : 'none';
+  });
+}
+function drawUnload() {
+  const p = progress($('unload'));
+  const tx = -20 + 640 * ease(span(p, 0, .25));
+  $('truckB').setAttribute('transform', `translate(${tx} 468) scale(-1 1)`);
+  $('truckB').classList.toggle('reversing', p > .01 && p < .25);
+  let inside = 0;
+  cargoB.forEach((g, i) => {
+    const order = cargoB.length - 1 - i;
+    const t = span(p, .3 + order * .072, .41 + order * .072);
+    if (t === 1) inside++;
+    const [x, y] = fly(SLOTS[i], [tx - 808, -4], t);
+    g.setAttribute('transform', `translate(${x} ${y})`);
+    g.style.display = t < 1 ? '' : 'none';
+  });
+  $('unloadSvg').querySelectorAll('.lit').forEach((w, i) => w.style.opacity = inside > i * 3 ? 1 : 0);
+}
+
+/* Parallax: las fotos van a destiempo del scroll */
+const drifts = $$('[data-par]'), floats = $$('[data-float]');
+function parallax() {
+  if (still) return;
+  const mid = innerHeight / 2, k = innerWidth < 760 ? .18 : .5;
+  if (scrollY < innerHeight * 1.3)
+    $$('[data-speed]').forEach(el => el.style.transform = `translateY(${scrollY * el.dataset.speed}px)`);
+  floats.forEach(el => el.style.transform = `translateY(${(el.parentElement.getBoundingClientRect().top) * el.dataset.float}px)`);
+  drifts.forEach(el => {
+    const row = el.parentElement.getBoundingClientRect();
+    const off = clamp(row.top + row.height / 2 - mid, -innerHeight, innerHeight);
+    el.style.transform = `translateY(${off * el.dataset.par * k}px)`;
+    el.querySelector('img').style.transform = `translateY(${clamp(-off / innerHeight, -1, 1) * 3}%)`;
+  });
+}
+
+/* Flechas punteadas del texto a la foto */
+const NS = 'http://www.w3.org/2000/svg';
+const arrows = $$('.row').map(row => {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'arrow'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<path class="dash"/><path class="head"/>';
+  row.append(svg);
+  return { row, svg, words: row.querySelector('.words'), photo: row.querySelector('.photo') };
+});
+function drawArrows() {
+  for (const a of arrows) {
+    const r = a.row.getBoundingClientRect();
+    if (r.bottom < -300 || r.top > innerHeight + 300) continue;
+    const t = a.words.getBoundingClientRect(), f = a.photo.getBoundingClientRect();
+    const text = a.words.querySelector('p').getBoundingClientRect();
+    let x1, y1, x2, y2, cx, cy;
+    const h = a.words.querySelector('h3').getBoundingClientRect();
+    if (innerWidth < 760) {
+      /* apiladas: baja desde el final del texto hasta arriba de la foto */
+      x1 = t.left - r.left + 40; y1 = t.bottom - r.top + 8;
+      x2 = f.left - r.left + f.width * .22; y2 = f.top - r.top - 16;
+      cx = x1 - 14; cy = (y1 + y2) / 2 + 10;
+    } else {
+      /* lado a lado: sale del borde del texto que mira a la foto */
+      const right = f.left > t.left;
+      x1 = (right ? t.right + 10 : t.left - 10) - r.left;
+      y1 = h.top + h.height / 2 - r.top;
+      x2 = (right ? f.left - 14 : f.right + 14) - r.left;
+      y2 = clamp(y1 + 50, f.top - r.top + 40, f.bottom - r.top - 40);
+      cx = (x1 + x2) / 2; cy = Math.min(y1, y2) - 30;
+    }
+    const ang = Math.atan2(y2 - cy, x2 - cx);
+    const tip = d => `${x2 - 13 * Math.cos(ang + d)} ${y2 - 13 * Math.sin(ang + d)}`;
+    a.svg.children[0].setAttribute('d', `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`);
+    a.svg.children[1].setAttribute('d', `M${tip(.45)}L${x2} ${y2}L${tip(-.45)}`);
+  }
+}
+
+/* Línea de tiempo lateral: sigue el scroll y sirve como barra */
+const lane = $('lane'), rig = $('rig'), sections = $$('[data-tick]');
+const maxScroll = () => root.scrollHeight - innerHeight;
+const laneLen = () => lane.clientHeight - rig.offsetHeight;
+const ticks = sections.map(s => {
+  const b = document.createElement('span');
+  b.className = 'tick'; b.textContent = s.dataset.tick;
+  lane.append(b);
+  return b;
+});
+function placeTicks() {
+  sections.forEach((s, i) => {
+    const p = clamp((s.getBoundingClientRect().top + scrollY) / maxScroll());
+    ticks[i].style.top = Math.min(p * laneLen() + rig.offsetHeight / 2, lane.clientHeight - 10) + 'px';
+  });
+}
+function drawRig() { rig.style.transform = `translateY(${clamp(scrollY / maxScroll()) * laneLen()}px)`; }
+function seek(e) {
+  const p = clamp((e.clientY - lane.getBoundingClientRect().top - rig.offsetHeight / 2) / laneLen());
+  scrollTo(0, p * maxScroll());
+}
+lane.addEventListener('pointerdown', e => { lane.setPointerCapture(e.pointerId); seek(e); });
+lane.addEventListener('pointermove', e => { if (lane.hasPointerCapture(e.pointerId)) seek(e); });
+
+let lastY = scrollY, revTimer, queued = false;
+function frame() {
+  queued = false;
+  parallax(); drawArrows(); drawLoad(); drawUnload(); drawRig();
+}
+addEventListener('scroll', () => {
+  const dy = scrollY - lastY; lastY = scrollY;
+  if (dy < 0) {
+    rig.classList.add('reversing');
+    clearTimeout(revTimer);
+    revTimer = setTimeout(() => rig.classList.remove('reversing'), 700);
+  } else if (dy > 0) rig.classList.remove('reversing');
+  if (!queued) { queued = true; requestAnimationFrame(frame); }
+}, { passive: true });
+/* Azar con semilla: el cartón sale igual en cada visita */
+let seed = 7;
+const rnd = (a = 0, b = 1) => a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+function carton(base, dark, light) {
+  const S = 600, cv = canvas(S, S), g = cv.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  /* lo que toca un borde se repite del otro lado, así el mosaico no se nota */
+  const wrap = (x, y, r, draw) => {
+    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S])
+      if (x + dx > -r && x + dx < S + r && y + dy > -r && y + dy < S + r) draw(x + dx, y + dy);
+  };
+  /* manchas suaves del papel */
+  for (let i = 0; i < 70; i++) {
+    const x = rnd(0, S), y = rnd(0, S), r = rnd(40, 150), col = rnd() < .5 ? dark : light;
+    wrap(x, y, r, (px, py) => {
+      const gr = g.createRadialGradient(px, py, 0, px, py, r);
+      gr.addColorStop(0, `rgba(${col},.09)`); gr.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = gr; g.fillRect(px - r, py - r, r * 2, r * 2);
+    });
+  }
+  /* ondas del corrugado que se marcan a través del papel */
+  for (let x = 0; x < S; x += 15) {
+    const gr = g.createLinearGradient(x, 0, x + 15, 0), k = rnd(.7, 1.2);
+    gr.addColorStop(0, `rgba(${dark},${.11 * k})`); gr.addColorStop(.45, `rgba(${light},${.1 * k})`); gr.addColorStop(1, `rgba(${dark},${.11 * k})`);
+    g.fillStyle = gr; g.fillRect(x, 0, 15, S);
+  }
+  /* fibras de papel kraft */
+  g.lineCap = 'round';
+  for (let i = 0; i < 7000; i++) {
+    const x = rnd(0, S), y = rnd(0, S), len = rnd(2, 11), ang = rnd(0, Math.PI), col = rnd() < .6 ? dark : light;
+    g.strokeStyle = `rgba(${col},${rnd(.08, .35)})`; g.lineWidth = rnd(.4, 1.1);
+    wrap(x, y, 12, (px, py) => {
+      g.beginPath(); g.moveTo(px, py);
+      g.quadraticCurveTo(px + Math.cos(ang) * len / 2 + 1.5, py + Math.sin(ang) * len / 2 - 1.5, px + Math.cos(ang) * len, py + Math.sin(ang) * len);
+      g.stroke();
+    });
+  }
+  /* motas y grano */
+  for (let i = 0; i < 9000; i++) {
+    g.fillStyle = `rgba(${rnd() < .55 ? dark : light},${rnd(.08, i % 90 ? .3 : .7)})`;
+    const r = i % 90 ? rnd(.6, 1.4) : rnd(1.4, 2.4);
+    g.fillRect(rnd(0, S - r), rnd(0, S - r), r, r);
+  }
+  return `url(${cv.toDataURL('image/jpeg', .9)})`;
+}
+
+/* Cinta de embalar en varios tipos. Se calcula el relieve de cada arruga y la luz que le pega */
+function cinta(W, H, tipo) {
+  const k = 2, w = W * k, h = H * k, cv = canvas(w, h), g = cv.getContext('2d');
+  const alto = new Float32Array(w * h);
+  const m = H * .09;
+
+  /* ondas suaves del plástico */
+  const ruido = (cx, cy) => {
+    const nx = Math.ceil(W / cx) + 2, ny = Math.ceil(H / cy) + 2, v = Array.from({ length: nx * ny }, () => rnd(-1, 1));
+    const ease = t => t * t * (3 - 2 * t);
+    return (x, y) => {
+      const i = Math.floor(x / cx), j = Math.floor(y / cy), u = ease(x / cx - i), t = ease(y / cy - j), p = j * nx + i;
+      return (v[p] * (1 - u) + v[p + 1] * u) * (1 - t) + (v[p + nx] * (1 - u) + v[p + nx + 1] * u) * t;
+    };
+  };
+  const onda = ruido(46, 24), poro = ruido(2.2, 2.2);
+  const fuerza = { lisa: .5, rota: .7, arrugada: 1.1, retorcida: 1.2, levantada: .6 }[tipo];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+    alto[y * w + x] = onda(x / k, y / k) * fuerza + poro(x / k, y / k) * .022;
+
+  /* una arruga: un lomo (o surco) que se desvanece hacia las puntas */
+  const arruga = (x0, y0, x1, y1, amp, ancho) => {
+    const pts = [0, .33, .66, 1].map((t, i) => [x0 + (x1 - x0) * t + (i % 3 ? rnd(-5, 5) : 0), y0 + (y1 - y0) * t + (i % 3 ? rnd(-4, 4) : 0)]);
+    const R = ancho * 10;
+    const bx0 = Math.max(0, Math.floor((Math.min(...pts.map(p => p[0])) - R) * k)), bx1 = Math.min(w, Math.ceil((Math.max(...pts.map(p => p[0])) + R) * k));
+    const by0 = Math.max(0, Math.floor((Math.min(...pts.map(p => p[1])) - R) * k)), by1 = Math.min(h, Math.ceil((Math.max(...pts.map(p => p[1])) + R) * k));
+    for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
+      let best = 1e9, at = 0, lado = 1;
+      for (let n = 0; n < 3; n++) {
+        const [ax, ay] = pts[n], dx = pts[n + 1][0] - ax, dy = pts[n + 1][1] - ay, px = x / k - ax, py = y / k - ay;
+        const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
+        const d = Math.hypot(px - dx * t, py - dy * t);
+        if (d < best) { best = d; at = (n + t) / 3; lado = px * dy - py * dx; }
+      }
+      /* un lado cae abrupto y el otro suave, como el film doblado */
+      const d = Math.sqrt(best * best + .5), caida = lado > 0 ? ancho * .6 : ancho * 1.7;
+      alto[y * w + x] += amp * Math.exp(-d / caida) * Math.pow(Math.max(0, Math.sin(Math.PI * (.06 + at * .88))), .6);
+    }
+  };
+  /* arruga que cruza la cinta en diagonal */
+  const cruza = (cx, amp, ancho, lean) => arruga(cx - lean / 2, rnd(-8, m), cx + lean / 2, H - rnd(-8, m), amp, ancho);
+  const signo = () => rnd() < .5 ? -1 : 1;
+  const finas = (n, amp) => { for (let i = 0; i < n; i++) { const x = rnd(8, W - 8), y = rnd(m, H - m), l = rnd(8, 26), an = rnd(-1.2, 1.2); arruga(x, y, x + Math.cos(an) * l, y + Math.sin(an) * l, amp * signo(), rnd(.9, 1.6)); } };
+
+  /* zonas donde la cinta se frunció */
+  const nudos = tipo === 'retorcida' ? [rnd(.24, .36) * W, rnd(.62, .76) * W] : tipo === 'arrugada' ? [rnd(.3, .65) * W] : [];
+  nudos.forEach(cx => {
+    /* cada nudo tiene su propia inclinación y cantidad de pliegues */
+    const caida = signo() * rnd(35, 80), cuantos = Math.round(rnd(3, 5));
+    for (let i = 0; i < cuantos; i++) cruza(cx + rnd(-34, 34), rnd(1.6, 3.6) * (i % 2 ? -1 : 1), rnd(1.8, 6), caida * (i === cuantos - 1 ? -rnd(.4, 1) : rnd(.6, 1.3)));
+    arruga(cx, H * rnd(.2, .8), cx + signo() * rnd(50, 100), rnd() < .5 ? 0 : H, rnd(1.4, 2.6), rnd(2, 4));
+  });
+  /* dobleces anchos y blandos: las zonas grandes de luz y sombra */
+  for (let i = 0; i < Math.round(W / 90); i++) cruza(rnd(0, W), signo() * rnd(1.2, 2.8), rnd(8, 15), signo() * rnd(20, 90));
+  if (tipo === 'lisa') { cruza(W * rnd(.2, .8), 1.1, 2.4, rnd(-50, 50)); finas(1, .5); }
+  else if (tipo === 'rota') { cruza(W * rnd(.15, .4), 2, 2.6, rnd(20, 60)); cruza(W * rnd(.6, .85), -1.6, 2.2, rnd(-50, -15)); finas(2, .6); }
+  else if (tipo === 'levantada') { cruza(W * rnd(.2, .5), 1.7, 3, rnd(-60, 60)); finas(2, .5); }
+  else finas(tipo === 'arrugada' ? 6 : 3, .7);
+
+  /* luz desde arriba a la izquierda: difusa más el brillo del plástico */
+  const img = g.createImageData(w, h), px = img.data;
+  const norm = (x, y, z) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
+  const L = norm(-.45, -.65, .62), M = norm(L[0], L[1], L[2] + 1);
+  const tono = ruido(70, 40);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = y * w + x;
+    const dx = (alto[x < w - 1 ? p + 1 : p] - alto[x ? p - 1 : p]) * k / 2;
+    const dy = (alto[y < h - 1 ? p + w : p] - alto[y ? p - w : p]) * k / 2;
+    const [nx, ny, nz] = norm(-dx, -dy, 1);
+    const luz = .42 + .58 * Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]) / L[2];
+    const brillo = Math.pow(Math.max(0, nx * M[0] + ny * M[1] + nz * M[2]), 28) * 120;
+    /* franja de reflejo a lo largo de la cinta */
+    const franja = Math.exp(-(((y / h) - .3 - onda(x / k, 0) * .05) ** 2) / .012) * 14;
+    const v = 1 + tono(x / k, y / k) * .035;
+    px[p * 4] = 203 * luz * v + brillo + franja;
+    px[p * 4 + 1] = 148 * luz * v + brillo * .85 + franja;
+    px[p * 4 + 2] = 86 * luz * v + brillo * .6 + franja * .7;
+    px[p * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  g.scale(k, k);
+
+  /* contorno: bordes casi rectos, apenas fruncidos en los nudos */
+  const borde = [];
+  const fruncido = x => nudos.reduce((t, cx) => t + Math.exp(-(((x - cx) / 26) ** 2)), 0) * H * .09;
+  const paso = ruido(30, 30);
+  for (let x = 5; x <= W - 5; x += 4) borde.push([x, m + fruncido(x) + paso(x, 0) * .9]);
+  const puntas = (x, dir, desde, hasta) => {
+    const n = tipo === 'rota' ? 12 : 7, sesgo = rnd(-4, 4);
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      borde.push([x + dir * (tipo === 'rota' ? (i % 2 ? rnd(4, 11) : rnd(-1, 3)) : rnd(-.8, 1.8) + sesgo * (t - .5)), desde + (hasta - desde) * t]);
+    }
+  };
+  puntas(W - 5, -1, m, H - m);
+  for (let x = W - 5; x >= 5; x -= 4) borde.push([x, H - m - fruncido(x) + paso(x, 20) * .9]);
+  puntas(5, 1, H - m, m);
+  const trazo = pts => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
+  g.globalCompositeOperation = 'destination-in';
+  trazo(borde); g.fill();
+  g.globalCompositeOperation = 'source-over';
+
+  /* punta despegada: se dobla sobre sí misma y muestra el lado del pegamento */
+  if (tipo === 'levantada') {
+    const corre = H * 1.1, A = [W - corre, H - m], B = [W - 3, m];
+    g.globalCompositeOperation = 'destination-out';
+    trazo([A, B, [W, m], [W, H]]); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    const dx = B[0] - A[0], dy = B[1] - A[1], t = ((W - 5 - A[0]) * dx + (H - m - A[1]) * dy) / (dx * dx + dy * dy);
+    const C = [2 * (A[0] + dx * t) - (W - 5), 2 * (A[1] + dy * t) - (H - m)];
+    const sol = g.createLinearGradient((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, C[0], C[1]);
+    sol.addColorStop(0, '#f6cd92'); sol.addColorStop(.18, '#c98f4f'); sol.addColorStop(.55, '#dcaa6b'); sol.addColorStop(1, '#e9bd80');
+    g.shadowColor = 'rgba(45,25,5,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 4;
+    g.beginPath(); g.moveTo(...A);
+    g.quadraticCurveTo((A[0] + C[0]) / 2 - 4, (A[1] + C[1]) / 2 - 3, ...C);
+    g.quadraticCurveTo((B[0] + C[0]) / 2 + 3, (B[1] + C[1]) / 2, ...B);
+    g.closePath(); g.fillStyle = sol; g.fill();
+    g.shadowColor = 'transparent';
+  }
+  return `url(${cv.toDataURL()})`;
+}
+
+root.style.setProperty('--carton-claro', carton('#cfae85', '94,62,28', '247,226,192'));
+root.style.setProperty('--carton-noche', carton('#342b22', '8,5,2', '150,120,88'));
+const strips = [[320, 'retorcida'], [210, 'lisa'], [270, 'levantada'], [360, 'arrugada'], [230, 'rota'], [380, 'retorcida'], [200, 'arrugada'], [300, 'lisa'], [250, 'rota']]
+  .map(([w, tipo]) => [w, cinta(w, 74, tipo)]);
+const pegadas = ['lisa', 'rota', 'arrugada', 'lisa', 'levantada'].map(t => cinta(130, 40, t));
+document.querySelectorAll('.photo').forEach((p, i) => p.style.setProperty('--cinta', pegadas[i % pegadas.length]));
+
+const tapes = document.createElement('div');
+tapes.className = 'tapes'; tapes.setAttribute('aria-hidden', 'true');
+document.querySelector('.page').prepend(tapes);
+let tapedHeight = 0;
+function placeTapes() {
+  const h = document.querySelector('.page').offsetHeight;
+  if (Math.abs(h - tapedHeight) < 50) return;
+  tapedHeight = h;
+  tapes.innerHTML = '';
+  const angles = [-32, 24, -6, 41, -17, 9, -44, 14];
+  for (let i = 0, y = 40; y < h - 130; i++, y += 390) {
+    const t = document.createElement('i'), [w, url] = strips[i % strips.length];
+    t.style.cssText = `top:${y}px;width:${w}px;${i % 2 ? 'right' : 'left'}:${-28 - (i * 23) % 40}px;rotate:${angles[i % angles.length]}deg`;
+    t.style.backgroundImage = url;
+    /* las de la derecha se espejan para que la punta trabajada quede a la vista */
+    if (i % 2 === (url === strips[2][1] ? 0 : 1)) t.style.scale = '-1 1';
+    tapes.append(t);
+  }
+}
+function layout() {
+  placeTapes();
+  const vb = innerWidth < 700 ? '20 60 960 480' : '0 0 1000 540';
+  $('loadSvg').setAttribute('viewBox', vb); $('unloadSvg').setAttribute('viewBox', vb);
+  placeTicks(); frame();
+}
+addEventListener('resize', layout);
+new ResizeObserver(layout).observe(document.querySelector('.page'));
+layout();
+</script>
+</body>
+</html>
