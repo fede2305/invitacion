@@ -1,0 +1,21 @@
+name: Pasar a privado
+on:
+  schedule:
+    - cron: '5 3-23 4-6 1 *'   # desde el 4/1/2027 00:05 (Argentina), con reintentos
+  workflow_dispatch:
+permissions: {}
+jobs:
+  privar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.PRIVAR_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2027-01-04 03:00' +%s)" ]; then
+            # Prueba: reescribe la visibilidad actual, sin cambiar nada
+            v=$(gh api "repos/$REPO" --jq .visibility)
+            gh api -X PATCH "repos/$REPO" -f visibility="$v" --jq .visibility
+          else
+            gh api -X PATCH "repos/$REPO" -f visibility=private --jq .visibility
+          fi
